@@ -51,24 +51,29 @@ const loginUser = async ({ email, password }) => {
     throw new ApiError(401, "Invalid credentials");
   }
 
-  // 2. Compare provided password with stored hash
+  // 2. Block inactive users
+  if (user.status === "INACTIVE") {
+    throw new ApiError(401, "Account is deactivated");
+  }
+
+  // 3. Compare provided password with stored hash
   const isPasswordValid = await bcrypt.compare(password, user.password);
 
   if (!isPasswordValid) {
     throw new ApiError(401, "Invalid credentials");
   }
 
-  // 3. Generate tokens
+  // 4. Generate tokens
   const accessToken = generateAccessToken(user);
   const refreshToken = generateRefreshToken(user);
 
-  // 4. Store refresh token in DB
+  // 5. Store refresh token in DB
   await prisma.user.update({
     where: { id: user.id },
     data: { refreshToken },
   });
 
-  // 5. Return tokens and user without sensitive fields
+  // 6. Return tokens and user without sensitive fields
   const { password: _pw, refreshToken: storedRefreshToken, ...safeUser } = user;
 
   return { accessToken, refreshToken, user: safeUser };
@@ -123,4 +128,12 @@ const refreshAccessToken = async ({ refreshToken }) => {
   };
 };
 
-export const authService = { registerUser, loginUser, refreshAccessToken };
+// Logs out a user by clearing the refresh token from DB.
+const logoutUser = async ({ userId }) => {
+  await prisma.user.update({
+    where: { id: userId },
+    data: { refreshToken: null },
+  });
+};
+
+export const authService = { registerUser, loginUser, refreshAccessToken, logoutUser };

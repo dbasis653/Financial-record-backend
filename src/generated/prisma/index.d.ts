@@ -2223,6 +2223,7 @@ export namespace Prisma {
     date: Date | null
     description: string | null
     createdBy: string | null
+    deletedAt: Date | null
     createdAt: Date | null
     updatedAt: Date | null
   }
@@ -2235,6 +2236,7 @@ export namespace Prisma {
     date: Date | null
     description: string | null
     createdBy: string | null
+    deletedAt: Date | null
     createdAt: Date | null
     updatedAt: Date | null
   }
@@ -2247,6 +2249,7 @@ export namespace Prisma {
     date: number
     description: number
     createdBy: number
+    deletedAt: number
     createdAt: number
     updatedAt: number
     _all: number
@@ -2269,6 +2272,7 @@ export namespace Prisma {
     date?: true
     description?: true
     createdBy?: true
+    deletedAt?: true
     createdAt?: true
     updatedAt?: true
   }
@@ -2281,6 +2285,7 @@ export namespace Prisma {
     date?: true
     description?: true
     createdBy?: true
+    deletedAt?: true
     createdAt?: true
     updatedAt?: true
   }
@@ -2293,6 +2298,7 @@ export namespace Prisma {
     date?: true
     description?: true
     createdBy?: true
+    deletedAt?: true
     createdAt?: true
     updatedAt?: true
     _all?: true
@@ -2392,6 +2398,7 @@ export namespace Prisma {
     date: Date
     description: string | null
     createdBy: string
+    deletedAt: Date | null
     createdAt: Date
     updatedAt: Date
     _count: FinancialRecordCountAggregateOutputType | null
@@ -2423,6 +2430,7 @@ export namespace Prisma {
     date?: boolean
     description?: boolean
     createdBy?: boolean
+    deletedAt?: boolean
     createdAt?: boolean
     updatedAt?: boolean
     user?: boolean | UserDefaultArgs<ExtArgs>
@@ -2436,6 +2444,7 @@ export namespace Prisma {
     date?: boolean
     description?: boolean
     createdBy?: boolean
+    deletedAt?: boolean
     createdAt?: boolean
     updatedAt?: boolean
     user?: boolean | UserDefaultArgs<ExtArgs>
@@ -2449,6 +2458,7 @@ export namespace Prisma {
     date?: boolean
     description?: boolean
     createdBy?: boolean
+    deletedAt?: boolean
     createdAt?: boolean
     updatedAt?: boolean
     user?: boolean | UserDefaultArgs<ExtArgs>
@@ -2462,11 +2472,12 @@ export namespace Prisma {
     date?: boolean
     description?: boolean
     createdBy?: boolean
+    deletedAt?: boolean
     createdAt?: boolean
     updatedAt?: boolean
   }
 
-  export type FinancialRecordOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "amount" | "type" | "category" | "date" | "description" | "createdBy" | "createdAt" | "updatedAt", ExtArgs["result"]["financialRecord"]>
+  export type FinancialRecordOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "amount" | "type" | "category" | "date" | "description" | "createdBy" | "deletedAt" | "createdAt" | "updatedAt", ExtArgs["result"]["financialRecord"]>
   export type FinancialRecordInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     user?: boolean | UserDefaultArgs<ExtArgs>
   }
@@ -2490,6 +2501,7 @@ export namespace Prisma {
       date: Date
       description: string | null
       createdBy: string
+      deletedAt: Date | null
       createdAt: Date
       updatedAt: Date
     }, ExtArgs["result"]["financialRecord"]>
@@ -2923,6 +2935,7 @@ export namespace Prisma {
     readonly date: FieldRef<"FinancialRecord", 'DateTime'>
     readonly description: FieldRef<"FinancialRecord", 'String'>
     readonly createdBy: FieldRef<"FinancialRecord", 'String'>
+    readonly deletedAt: FieldRef<"FinancialRecord", 'DateTime'>
     readonly createdAt: FieldRef<"FinancialRecord", 'DateTime'>
     readonly updatedAt: FieldRef<"FinancialRecord", 'DateTime'>
   }
@@ -3384,6 +3397,7 @@ export namespace Prisma {
     date: 'date',
     description: 'description',
     createdBy: 'createdBy',
+    deletedAt: 'deletedAt',
     createdAt: 'createdAt',
     updatedAt: 'updatedAt'
   };
@@ -3622,6 +3636,7 @@ export namespace Prisma {
     date?: DateTimeFilter<"FinancialRecord"> | Date | string
     description?: StringNullableFilter<"FinancialRecord"> | string | null
     createdBy?: StringFilter<"FinancialRecord"> | string
+    deletedAt?: DateTimeNullableFilter<"FinancialRecord"> | Date | string | null
     createdAt?: DateTimeFilter<"FinancialRecord"> | Date | string
     updatedAt?: DateTimeFilter<"FinancialRecord"> | Date | string
     user?: XOR<UserScalarRelationFilter, UserWhereInput>
@@ -3635,6 +3650,7 @@ export namespace Prisma {
     date?: SortOrder
     description?: SortOrderInput | SortOrder
     createdBy?: SortOrder
+    deletedAt?: SortOrderInput | SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
     user?: UserOrderByWithRelationInput
@@ -3651,6 +3667,7 @@ export namespace Prisma {
     date?: DateTimeFilter<"FinancialRecord"> | Date | string
     description?: StringNullableFilter<"FinancialRecord"> | string | null
     createdBy?: StringFilter<"FinancialRecord"> | string
+    deletedAt?: DateTimeNullableFilter<"FinancialRecord"> | Date | string | null
     createdAt?: DateTimeFilter<"FinancialRecord"> | Date | string
     updatedAt?: DateTimeFilter<"FinancialRecord"> | Date | string
     user?: XOR<UserScalarRelationFilter, UserWhereInput>
@@ -3664,6 +3681,7 @@ export namespace Prisma {
     date?: SortOrder
     description?: SortOrderInput | SortOrder
     createdBy?: SortOrder
+    deletedAt?: SortOrderInput | SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
     _count?: FinancialRecordCountOrderByAggregateInput
@@ -3684,6 +3702,7 @@ export namespace Prisma {
     date?: DateTimeWithAggregatesFilter<"FinancialRecord"> | Date | string
     description?: StringNullableWithAggregatesFilter<"FinancialRecord"> | string | null
     createdBy?: StringWithAggregatesFilter<"FinancialRecord"> | string
+    deletedAt?: DateTimeNullableWithAggregatesFilter<"FinancialRecord"> | Date | string | null
     createdAt?: DateTimeWithAggregatesFilter<"FinancialRecord"> | Date | string
     updatedAt?: DateTimeWithAggregatesFilter<"FinancialRecord"> | Date | string
   }
@@ -3804,6 +3823,7 @@ export namespace Prisma {
     category: string
     date: Date | string
     description?: string | null
+    deletedAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     user: UserCreateNestedOneWithoutFinancialRecordsInput
@@ -3817,6 +3837,7 @@ export namespace Prisma {
     date: Date | string
     description?: string | null
     createdBy: string
+    deletedAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
   }
@@ -3828,6 +3849,7 @@ export namespace Prisma {
     category?: StringFieldUpdateOperationsInput | string
     date?: DateTimeFieldUpdateOperationsInput | Date | string
     description?: NullableStringFieldUpdateOperationsInput | string | null
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     user?: UserUpdateOneRequiredWithoutFinancialRecordsNestedInput
@@ -3841,6 +3863,7 @@ export namespace Prisma {
     date?: DateTimeFieldUpdateOperationsInput | Date | string
     description?: NullableStringFieldUpdateOperationsInput | string | null
     createdBy?: StringFieldUpdateOperationsInput | string
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -3853,6 +3876,7 @@ export namespace Prisma {
     date: Date | string
     description?: string | null
     createdBy: string
+    deletedAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
   }
@@ -3864,6 +3888,7 @@ export namespace Prisma {
     category?: StringFieldUpdateOperationsInput | string
     date?: DateTimeFieldUpdateOperationsInput | Date | string
     description?: NullableStringFieldUpdateOperationsInput | string | null
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -3876,6 +3901,7 @@ export namespace Prisma {
     date?: DateTimeFieldUpdateOperationsInput | Date | string
     description?: NullableStringFieldUpdateOperationsInput | string | null
     createdBy?: StringFieldUpdateOperationsInput | string
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -4121,6 +4147,7 @@ export namespace Prisma {
     date?: SortOrder
     description?: SortOrder
     createdBy?: SortOrder
+    deletedAt?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
   }
@@ -4137,6 +4164,7 @@ export namespace Prisma {
     date?: SortOrder
     description?: SortOrder
     createdBy?: SortOrder
+    deletedAt?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
   }
@@ -4149,6 +4177,7 @@ export namespace Prisma {
     date?: SortOrder
     description?: SortOrder
     createdBy?: SortOrder
+    deletedAt?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
   }
@@ -4494,6 +4523,7 @@ export namespace Prisma {
     category: string
     date: Date | string
     description?: string | null
+    deletedAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
   }
@@ -4505,6 +4535,7 @@ export namespace Prisma {
     category: string
     date: Date | string
     description?: string | null
+    deletedAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
   }
@@ -4546,6 +4577,7 @@ export namespace Prisma {
     date?: DateTimeFilter<"FinancialRecord"> | Date | string
     description?: StringNullableFilter<"FinancialRecord"> | string | null
     createdBy?: StringFilter<"FinancialRecord"> | string
+    deletedAt?: DateTimeNullableFilter<"FinancialRecord"> | Date | string | null
     createdAt?: DateTimeFilter<"FinancialRecord"> | Date | string
     updatedAt?: DateTimeFilter<"FinancialRecord"> | Date | string
   }
@@ -4633,6 +4665,7 @@ export namespace Prisma {
     category: string
     date: Date | string
     description?: string | null
+    deletedAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
   }
@@ -4644,6 +4677,7 @@ export namespace Prisma {
     category?: StringFieldUpdateOperationsInput | string
     date?: DateTimeFieldUpdateOperationsInput | Date | string
     description?: NullableStringFieldUpdateOperationsInput | string | null
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -4655,6 +4689,7 @@ export namespace Prisma {
     category?: StringFieldUpdateOperationsInput | string
     date?: DateTimeFieldUpdateOperationsInput | Date | string
     description?: NullableStringFieldUpdateOperationsInput | string | null
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -4666,6 +4701,7 @@ export namespace Prisma {
     category?: StringFieldUpdateOperationsInput | string
     date?: DateTimeFieldUpdateOperationsInput | Date | string
     description?: NullableStringFieldUpdateOperationsInput | string | null
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }

@@ -41,4 +41,13 @@ const refreshToken = asyncHandler(async (req, res) => {
   res.status(200).json(new ApiResponse(200, { accessToken, user }, "Token refreshed successfully"));
 });
 
-export const authController = { register, login, refreshToken };
+// Handles POST /logout — clears refresh token from DB and removes cookie.
+const logout = asyncHandler(async (req, res) => {
+  await authService.logoutUser({ userId: req.user.id });
+
+  res.clearCookie("refreshToken");
+
+  res.status(200).json(new ApiResponse(200, null, "Logged out successfully"));
+});
+
+export const authController = { register, login, refreshToken, logout };

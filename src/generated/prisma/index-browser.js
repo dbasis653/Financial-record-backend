@@ -143,6 +143,7 @@ exports.Prisma.FinancialRecordScalarFieldEnum = {
   date: 'date',
   description: 'description',
   createdBy: 'createdBy',
+  deletedAt: 'deletedAt',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 };

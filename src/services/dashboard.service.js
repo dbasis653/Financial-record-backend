@@ -1,8 +1,9 @@
 import prisma from "../db/prisma.js";
 
-// Builds a base where clause — VIEWERs only see their own records.
+// Builds a base where clause — excludes soft-deleted records; VIEWERs only see their own.
 const buildWhere = ({ userId, role }) => {
-  return role === "VIEWER" ? { createdBy: userId } : {};
+  const base = { deletedAt: null };
+  return role === "VIEWER" ? { ...base, createdBy: userId } : base;
 };
 
 // Returns total income, total expenses, and net balance.

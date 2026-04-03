@@ -22,7 +22,7 @@ const createRecord = async ({ userId, data }) => {
 const getRecords = async ({ userId, role, filters }) => {
   const { type, category, startDate, endDate } = filters;
 
-  const where = {};
+  const where = { deletedAt: null };
 
   // 1. VIEWERs can only see their own records
   if (role === "VIEWER") {
@@ -51,7 +51,7 @@ const updateRecord = async ({ recordId, userId, role, data }) => {
   // 1. Check record exists
   const record = await prisma.financialRecord.findUnique({ where: { id: recordId } });
 
-  if (!record) {
+  if (!record || record.deletedAt !== null) {
     throw new ApiError(404, "Record not found");
   }
 
@@ -82,7 +82,10 @@ const deleteRecord = async ({ recordId }) => {
     throw new ApiError(404, "Record not found");
   }
 
-  await prisma.financialRecord.delete({ where: { id: recordId } });
+  await prisma.financialRecord.update({
+    where: { id: recordId },
+    data: { deletedAt: new Date() },
+  });
 };
 
 export const recordService = { createRecord, getRecords, updateRecord, deleteRecord };
