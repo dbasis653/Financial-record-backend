@@ -12,17 +12,17 @@ const createRecord = asyncHandler(async (req, res) => {
   res.status(201).json(new ApiResponse(201, record, "Record created successfully"));
 });
 
-// Handles GET /records — supports ?type, ?category, ?startDate, ?endDate
+// Handles GET /records — supports ?type, ?category, ?startDate, ?endDate, ?page, ?limit
 const getRecords = asyncHandler(async (req, res) => {
-  const { type, category, startDate, endDate } = req.query;
+  const { type, category, startDate, endDate, page, limit } = req.query;
 
-  const records = await recordService.getRecords({
+  const data = await recordService.getRecords({
     userId: req.user.id,
     role: req.user.role,
-    filters: { type, category, startDate, endDate },
+    filters: { type, category, startDate, endDate, page, limit },
   });
 
-  res.status(200).json(new ApiResponse(200, records, "Records fetched successfully"));
+  res.status(200).json(new ApiResponse(200, data, "Records fetched successfully"));
 });
 
 // Handles PUT /records/:id
