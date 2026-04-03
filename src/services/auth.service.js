@@ -69,7 +69,7 @@ const loginUser = async ({ email, password }) => {
   });
 
   // 5. Return tokens and user without sensitive fields
-  const { password: _, refreshToken: __, ...safeUser } = user;
+  const { password: _pw, refreshToken: storedRefreshToken, ...safeUser } = user;
 
   return { accessToken, refreshToken, user: safeUser };
 };
@@ -89,8 +89,11 @@ const refreshAccessToken = async ({ refreshToken }) => {
     throw new ApiError(401, "Unauthorized — invalid or expired refresh token");
   }
 
-  // 3. Find user in DB
-  const user = await prisma.user.findUnique({ where: { id: decoded.id } });
+  // 3. Find user in DB — include refreshToken for comparison, exclude password
+  const user = await prisma.user.findUnique({
+    where: { id: decoded.id },
+    select: { id: true, email: true, username: true, fullName: true, role: true, status: true, refreshToken: true, createdAt: true },
+  });
 
   if (!user) {
     throw new ApiError(401, "Unauthorized — user no longer exists");
@@ -111,7 +114,7 @@ const refreshAccessToken = async ({ refreshToken }) => {
     data: { refreshToken: newRefreshToken },
   });
 
-  const { password: _, refreshToken: __, ...safeUser } = user;
+  const { refreshToken: storedToken, ...safeUser } = user;
 
   return {
     accessToken: newAccessToken,
