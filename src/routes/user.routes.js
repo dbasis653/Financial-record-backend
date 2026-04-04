@@ -7,23 +7,24 @@ import {
   updateStatusValidator,
 } from "../validators/user.validator.js";
 import { userController } from "../controllers/user.controller.js";
+import { ROLES } from "../constants/roles.js";
 
 const router = Router();
 
 router.use(verifyJWT);
 
 router.get("/me", userController.getCurrentUser);
-router.get("/", restrictTo("ADMIN"), userController.getAllUsers);
+router.get("/", restrictTo(ROLES.ADMIN), userController.getAllUsers);
 router.patch(
   "/:id/role",
-  restrictTo("ADMIN"),
+  restrictTo(ROLES.ADMIN),
   updateRoleValidator(),
   validate,
   userController.updateUserRole,
 );
 router.patch(
   "/:id/status",
-  restrictTo("ADMIN"),
+  restrictTo(ROLES.ADMIN),
   updateStatusValidator(),
   validate,
   userController.updateUserStatus,

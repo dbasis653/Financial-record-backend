@@ -1,4 +1,5 @@
 import { body } from "express-validator";
+import { MIN_USERNAME_LENGTH, MIN_PASSWORD_LENGTH } from "../constants/validation.js";
 
 // Validation rules for POST /register.
 // Returns an array of express-validator chains that run before the controller.
@@ -16,15 +17,15 @@ export const registerValidator = () => [
     .withMessage("Username is required")
     .isLowercase()
     .withMessage("Username must be lowercase")
-    .isLength({ min: 3 })
-    .withMessage("Username must be at least 3 characters"),
+    .isLength({ min: MIN_USERNAME_LENGTH })
+    .withMessage(`Username must be at least ${MIN_USERNAME_LENGTH} characters`),
 
   body("password")
     .trim()
     .notEmpty()
     .withMessage("Password is required")
-    .isLength({ min: 6 })
-    .withMessage("Password must be at least 6 characters"),
+    .isLength({ min: MIN_PASSWORD_LENGTH })
+    .withMessage(`Password must be at least ${MIN_PASSWORD_LENGTH} characters`),
 
   body("fullName").optional().trim(),
 ];

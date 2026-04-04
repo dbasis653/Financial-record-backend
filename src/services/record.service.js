@@ -1,6 +1,7 @@
 import prisma from "../db/prisma.js";
 import { ApiError } from "../utils/api-error.js";
 import { DEFAULT_PAGE, DEFAULT_LIMIT } from "../constants/pagination.js";
+import { ROLES } from "../constants/roles.js";
 
 // Creates a new financial record linked to the logged-in user.
 const createRecord = async ({ userId, data }) => {
@@ -19,13 +20,14 @@ const createRecord = async ({ userId, data }) => {
 };
 
 // Returns paginated financial records. ADMINs and ANALYSTs see all records; VIEWERs see only their own.
-// Supports optional filtering by type, category, startDate, endDate, page, and limit.
+// Supports optional filtering by type, category, startDate, endDate, page, limit, and free-text search via q.
 const getRecords = async ({ userId, role, filters }) => {
   const {
     type,
     category,
     startDate,
     endDate,
+    q,
     page = DEFAULT_PAGE,
     limit = DEFAULT_LIMIT,
   } = filters;
@@ -34,7 +36,7 @@ const getRecords = async ({ userId, role, filters }) => {
   const where = { deletedAt: null };
 
   // 1. VIEWERs can only see their own records
-  if (role === "VIEWER") where.createdBy = userId;
+  if (role === ROLES.VIEWER) where.createdBy = userId;
 
   // 2. Apply optional filters
   if (type) where.type = type;
@@ -45,15 +47,24 @@ const getRecords = async ({ userId, role, filters }) => {
     if (endDate) where.date.lte = new Date(endDate);
   }
 
-  // 3. Fetch paginated records and total count
-  const records = await prisma.financialRecord.findMany({
-    where,
-    orderBy: { date: "desc" },
-    take: Number(limit),
-    skip: Number(skip),
-  });
+  // 3. Free-text search across category and description
+  if (q) {
+    where.OR = [
+      { category: { contains: q, mode: "insensitive" } },
+      { description: { contains: q, mode: "insensitive" } },
+    ];
+  }
 
-  const total = await prisma.financialRecord.count({ where });
+  // 4. Fetch paginated records and total count in parallel
+  const [records, total] = await Promise.all([
+    prisma.financialRecord.findMany({
+      where,
+      orderBy: { date: "desc" },
+      take: Number(limit),
+      skip: Number(skip),
+    }),
+    prisma.financialRecord.count({ where }),
+  ]);
 
   return {
     records,
@@ -80,7 +91,7 @@ const updateRecord = async ({ recordId, userId, role, data }) => {
   }
 
   // 2. ANALYSTs can only update their own records
-  if (role === "ANALYST" && record.createdBy !== userId) {
+  if (role === ROLES.ANALYST && record.createdBy !== userId) {
     throw new ApiError(403, "You can only update your own records");
   }
 

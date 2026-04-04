@@ -3,6 +3,8 @@ import jwt from "jsonwebtoken";
 import prisma from "../db/prisma.js";
 import { ApiError } from "../utils/api-error.js";
 import { generateAccessToken, generateRefreshToken } from "../utils/token.js";
+import { BCRYPT_SALT_ROUNDS } from "../constants/auth.js";
+import { USER_STATUS } from "../constants/statuses.js";
 
 // Registers a new user. Checks for duplicate email/username, hashes the password,
 // creates the user record, and returns the user without the password field.
@@ -17,7 +19,7 @@ const registerUser = async ({ email, username, password, fullName }) => {
   }
 
   // 2. Hash the password before storing
-  const hashedPassword = await bcrypt.hash(password, 10);
+  const hashedPassword = await bcrypt.hash(password, BCRYPT_SALT_ROUNDS);
 
   // 3. Create the user — role defaults to VIEWER, status defaults to ACTIVE via schema
   const user = await prisma.user.create({
@@ -52,7 +54,7 @@ const loginUser = async ({ email, password }) => {
   }
 
   // 2. Block inactive users
-  if (user.status === "INACTIVE") {
+  if (user.status === USER_STATUS.INACTIVE) {
     throw new ApiError(401, "Account is deactivated");
   }
 

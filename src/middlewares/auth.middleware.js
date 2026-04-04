@@ -2,6 +2,7 @@ import jwt from "jsonwebtoken";
 import prisma from "../db/prisma.js";
 import { ApiError } from "../utils/api-error.js";
 import { asyncHandler } from "../utils/async-handler.js";
+import { USER_STATUS } from "../constants/statuses.js";
 
 // Verifies the JWT from the Authorization header or cookies and attaches the decoded user to req.user.
 // Throws 401 if the token is missing, invalid, expired, or the user no longer exists/is inactive.
@@ -42,7 +43,7 @@ export const verifyJWT = asyncHandler(async (req, res, next) => {
   }
 
   // 4. Block inactive users
-  if (user.status === "INACTIVE") {
+  if (user.status === USER_STATUS.INACTIVE) {
     throw new ApiError(401, "Account is deactivated");
   }
 

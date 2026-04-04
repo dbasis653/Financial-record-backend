@@ -1,5 +1,6 @@
 import { body, query } from "express-validator";
 import { MAX_LIMIT } from "../constants/pagination.js";
+import { RECORD_TYPES } from "../constants/recordTypes.js";
 
 // Validation rules for POST /records.
 export const createRecordValidator = () => [
@@ -12,7 +13,7 @@ export const createRecordValidator = () => [
   body("type")
     .notEmpty()
     .withMessage("Type is required")
-    .isIn(["INCOME", "EXPENSE"])
+    .isIn(Object.values(RECORD_TYPES))
     .withMessage("Type must be INCOME or EXPENSE"),
 
   body("category").trim().notEmpty().withMessage("Category is required"),
@@ -26,7 +27,7 @@ export const createRecordValidator = () => [
   body("description").optional().trim(),
 ];
 
-// Validation rules for GET /records — validates optional pagination query params.
+// Validation rules for GET /records — validates optional pagination and search query params.
 export const paginationValidator = () => [
   query("page")
     .optional()
@@ -39,6 +40,12 @@ export const paginationValidator = () => [
     .isInt({ min: 1, max: MAX_LIMIT })
     .withMessage(`Limit must be an integer between 1 and ${MAX_LIMIT}`)
     .toInt(),
+
+  query("q")
+    .optional()
+    .trim()
+    .isLength({ max: 100 })
+    .withMessage("Search query must not exceed 100 characters"),
 ];
 
 // Validation rules for PUT /records/:id — all fields optional but validated if provided.
@@ -50,7 +57,7 @@ export const updateRecordValidator = () => [
 
   body("type")
     .optional()
-    .isIn(["INCOME", "EXPENSE"])
+    .isIn(Object.values(RECORD_TYPES))
     .withMessage("Type must be INCOME or EXPENSE"),
 
   body("category").optional().trim(),

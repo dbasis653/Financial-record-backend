@@ -1,9 +1,12 @@
 import prisma from "../db/prisma.js";
+import { ROLES } from "../constants/roles.js";
+import { RECORD_TYPES } from "../constants/recordTypes.js";
+import { DASHBOARD_MONTHS_RANGE, RECENT_ACTIVITY_LIMIT } from "../constants/dashboard.js";
 
 // Builds a base where clause — excludes soft-deleted records; VIEWERs only see their own.
 const buildWhere = ({ userId, role }) => {
   const base = { deletedAt: null };
-  return role === "VIEWER" ? { ...base, createdBy: userId } : base;
+  return role === ROLES.VIEWER ? { ...base, createdBy: userId } : base;
 };
 
 // Returns total income, total expenses, and net balance.
@@ -12,11 +15,11 @@ const getSummary = async ({ userId, role }) => {
 
   const [incomeResult, expenseResult] = await Promise.all([
     prisma.financialRecord.aggregate({
-      where: { ...where, type: "INCOME" },
+      where: { ...where, type: RECORD_TYPES.INCOME },
       _sum: { amount: true },
     }),
     prisma.financialRecord.aggregate({
-      where: { ...where, type: "EXPENSE" },
+      where: { ...where, type: RECORD_TYPES.EXPENSE },
       _sum: { amount: true },
     }),
   ]);
@@ -53,7 +56,7 @@ const getRecentActivity = async ({ userId, role }) => {
   return await prisma.financialRecord.findMany({
     where,
     orderBy: { date: "desc" },
-    take: 10,
+    take: RECENT_ACTIVITY_LIMIT,
   });
 };
 
@@ -62,7 +65,7 @@ const getMonthlyTrends = async ({ userId, role }) => {
   const where = buildWhere({ userId, role });
 
   const sixMonthsAgo = new Date();
-  sixMonthsAgo.setMonth(sixMonthsAgo.getMonth() - 6);
+  sixMonthsAgo.setMonth(sixMonthsAgo.getMonth() - DASHBOARD_MONTHS_RANGE);
 
   const records = await prisma.financialRecord.findMany({
     where: { ...where, date: { gte: sixMonthsAgo } },
@@ -80,7 +83,7 @@ const getMonthlyTrends = async ({ userId, role }) => {
       trends[month] = { month, income: 0, expense: 0 };
     }
 
-    if (record.type === "INCOME") {
+    if (record.type === RECORD_TYPES.INCOME) {
       trends[month].income += Number(record.amount);
     } else {
       trends[month].expense += Number(record.amount);

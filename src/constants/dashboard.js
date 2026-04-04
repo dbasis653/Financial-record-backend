@@ -1,0 +1,2 @@
+export const DASHBOARD_MONTHS_RANGE = 6;
+export const RECENT_ACTIVITY_LIMIT = 10;

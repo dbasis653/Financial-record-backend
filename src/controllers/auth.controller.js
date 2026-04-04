@@ -1,6 +1,7 @@
 import { asyncHandler } from "../utils/async-handler.js";
 import { ApiResponse } from "../utils/api-response.js";
 import { authService } from "../services/auth.service.js";
+import { REFRESH_TOKEN_COOKIE_MAX_AGE } from "../constants/auth.js";
 
 // Handles POST /register — extracts body, calls service, returns created user.
 const register = asyncHandler(async (req, res) => {
@@ -20,7 +21,7 @@ const login = asyncHandler(async (req, res) => {
   res.cookie("refreshToken", refreshToken, {
     httpOnly: true,
     secure: process.env.NODE_ENV === "production",
-    maxAge: 10 * 24 * 60 * 60 * 1000,
+    maxAge: REFRESH_TOKEN_COOKIE_MAX_AGE,
   });
 
   res.status(200).json(new ApiResponse(200, { accessToken, user }, "Login successful"));
@@ -35,7 +36,7 @@ const refreshToken = asyncHandler(async (req, res) => {
   res.cookie("refreshToken", newRefreshToken, {
     httpOnly: true,
     secure: process.env.NODE_ENV === "production",
-    maxAge: 10 * 24 * 60 * 60 * 1000,
+    maxAge: REFRESH_TOKEN_COOKIE_MAX_AGE,
   });
 
   res.status(200).json(new ApiResponse(200, { accessToken, user }, "Token refreshed successfully"));
