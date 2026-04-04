@@ -20,6 +20,19 @@ Use these credentials with `POST /api/v1/auth/login` to get an access token with
 
 ---
 
+## Data Persistence
+
+**Database:** PostgreSQL, hosted on [Supabase](https://supabase.com).
+
+**ORM:** Prisma v7 with the `@prisma/adapter-pg` driver.
+
+**Schema management:**
+All schema changes are managed through Prisma migrations, tracked in `prisma/migrations/`. The database state is fully reproducible from scratch by running `npx prisma migrate deploy`.
+
+**Models:** `User` and `FinancialRecord` — full schema documented in the Data Model section below.
+
+---
+
 ## Tech Stack
 
 | Layer      | Choice                             |
@@ -146,10 +159,10 @@ All protected routes require an `Authorization: Bearer <token>` header (or `acce
 
 ### Auth
 
-| Method | Path                  | Auth | Description                   |
-| ------ | --------------------- | ---- | ----------------------------- |
-| POST   | `/auth/register`      | No   | Register a new user           |
-| POST   | `/auth/login`         | No   | Login and receive tokens      |
+| Method | Path                  | Auth | Description                                                 |
+| ------ | --------------------- | ---- | ----------------------------------------------------------- |
+| POST   | `/auth/register`      | No   | Register a new user                                         |
+| POST   | `/auth/login`         | No   | Login and receive tokens                                    |
 | POST   | `/auth/refresh-token` | No   | Rotate access + refresh token (reads `refreshToken` cookie) |
 | POST   | `/auth/logout`        | Yes  | Invalidate refresh token — no body required                 |
 
@@ -200,15 +213,15 @@ All protected routes require an `Authorization: Bearer <token>` header (or `acce
 
 **GET /records — query parameters:**
 
-| Param | Type | Description | Example |
-| --------- | ------ | ----------------------------------------------------------------- | ----------------------------- |
-| q | string | Free-text search across category and description (max 100 chars) | `?q=manage` |
-| page | number | Page number (default: 1) | `?page=2` |
-| limit | number | Records per page (default: 10, max: 100) | `?limit=25` |
-| type | string | Filter by `INCOME` or `EXPENSE` | `?type=EXPENSE` |
-| category | string | Case-insensitive partial match | `?category=food` |
-| startDate | string | ISO date — filter from this date | `?startDate=2025-01-01` |
-| endDate | string | ISO date — filter up to this date | `?endDate=2025-03-31` |
+| Param     | Type   | Description                                                      | Example                 |
+| --------- | ------ | ---------------------------------------------------------------- | ----------------------- |
+| q         | string | Free-text search across category and description (max 100 chars) | `?q=manage`             |
+| page      | number | Page number (default: 1)                                         | `?page=2`               |
+| limit     | number | Records per page (default: 10, max: 100)                         | `?limit=25`             |
+| type      | string | Filter by `INCOME` or `EXPENSE`                                  | `?type=EXPENSE`         |
+| category  | string | Case-insensitive partial match                                   | `?category=food`        |
+| startDate | string | ISO date — filter from this date                                 | `?startDate=2025-01-01` |
+| endDate   | string | ISO date — filter up to this date                                | `?endDate=2025-03-31`   |
 
 VIEWERs only see their own records. ADMIN and ANALYST see all records.
 
