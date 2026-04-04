@@ -4,6 +4,22 @@ A finance dashboard backend built with Node.js, Express, PostgreSQL, and Prisma.
 
 ---
 
+## Test Admin Credentials
+
+A seeded ADMIN account is available on the live deployment for immediate testing:
+
+```json
+{
+  "email": "zorvyn@gmail.com",
+  "username": "zorvyn",
+  "password": "12345678"
+}
+```
+
+Use these credentials with `POST /api/v1/auth/login` to get an access token with full ADMIN privileges.
+
+---
+
 ## Tech Stack
 
 | Layer      | Choice                             |
